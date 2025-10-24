@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paie_B1_M6_003_Les_Modalites_Declaratives – Cours interactif</title>
+  <meta name="description" content="Cours web designé : Les modalités déclaratives (DSN) — exemples concrets, tutoriels pas-à-pas, modèles prêts à copier." />
+  <style>
+    :root{
+      --bg:#0b0f1a; --muted:#0f1222; --fg:#f5f7fb; --ink:#b6c2ff; --brand:#8b5cf6; --brand-2:#06b6d4; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444;
+      --card:#0f1426; --outline:#283151; --link:#93c5fd; --chip:#171d34;
+    }
+    [data-theme="light"]{
+      --bg:#f6f7fb; --muted:#e9e9ff; --fg:#0f172a; --ink:#475569; --brand:#7c3aed; --brand-2:#0891b2; --ok:#16a34a; --warn:#b45309; --err:#b91c1c;
+      --card:#ffffff; --outline:#e5e7eb; --link:#2563eb; --chip:#eef2ff;
+    }
+    html,body{height:100%}
+    body{margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial; background:radial-gradient(1200px 600px at -10% -10%, #1b2559 0%, transparent 60%), radial-gradient(900px 500px at 110% 0%, #0a5b74 0%, transparent 55%), var(--bg); color:var(--fg);}
+    .app{display:grid; grid-template-columns: 300px 1fr; min-height:100vh}
+    aside{background:linear-gradient(180deg,var(--muted),transparent 70%); border-right:1px solid var(--outline); position:sticky; top:0; height:100vh; overflow:auto}
+    main{padding:24px 28px;}
+    header.appbar{display:flex; gap:12px; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--outline); position:sticky; top:0; backdrop-filter:saturate(180%) blur(8px); background:color-mix(in srgb, var(--bg) 78%, transparent); z-index:5}
+    .title{font-weight:800; letter-spacing:.2px}
+    .badge{font-size:.75rem; background:linear-gradient(90deg,var(--brand),var(--brand-2)); color:white; padding:.3rem .6rem; border-radius:999px; box-shadow:0 1px 0 rgba(255,255,255,0.2) inset;}
+    .controls{display:flex; gap:10px; align-items:center}
+    .btn{border:1px solid var(--outline); background:var(--card); color:var(--fg); padding:8px 12px; border-radius:12px; cursor:pointer; transition:.15s transform;
+         display:inline-flex; gap:8px; align-items:center}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.brand{border-color:color-mix(in srgb, var(--brand) 50%, var(--outline));
+               box-shadow:0 0 0 2px color-mix(in srgb, var(--brand) 20%, transparent) inset}
+    .searchbar{display:flex; padding:8px; border:1px solid var(--outline); border-radius:12px; background:var(--card);}
+    .searchbar input{flex:1; border:0; outline:0; background:transparent; color:var(--fg)}
+
+    nav{padding:16px}
+    .toc-header{font-size:.85rem; text-transform:uppercase; color:var(--ink); margin:6px 0 10px}
+    .toc{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:4px}
+    .toc a{display:flex; gap:8px; padding:8px 10px; text-decoration:none; color:var(--fg); border-radius:10px; border:1px solid transparent}
+    .toc a.active, .toc a:hover{background:var(--card); border-color:var(--outline)}
+    .toc small{opacity:.7}
+
+    .progress{height:8px; background:var(--outline); border-radius:999px; overflow:hidden; margin:12px 0 18px}
+    .progress > div{height:8px; background:linear-gradient(90deg,var(--brand),var(--brand-2)); width:0}
+
+    section.card{background:linear-gradient(180deg, color-mix(in srgb, var(--brand) 10%, var(--card)), var(--card)); border:1px solid var(--outline); border-radius:18px; padding:22px 22px 12px; margin:18px 0; box-shadow: 0 10px 30px rgba(2,6,23,.25);}
+    section.card h2, section.card h3{margin:.2rem 0 .4rem}
+    section.card .meta{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:.65rem}
+    .chip{font-size:.75rem; padding:.25rem .5rem; border-radius:999px; background:var(--chip); color:var(--ink)}
+    details.accordion{border-top:1px dashed var(--outline); padding-top:12px; margin-top:8px}
+    details > summary{cursor:pointer; list-style:none; user-select:none}
+    details > summary::-webkit-details-marker{display:none}
+
+    .callout{border:1px solid var(--outline); background:linear-gradient(180deg, color-mix(in srgb, var(--brand) 16%, var(--card)), var(--card)); padding:14px; border-radius:14px}
+    .grid{display:grid; gap:12px}
+    .grid.cols-2{grid-template-columns:repeat(2, minmax(0,1fr))}
+    .grid.cols-3{grid-template-columns:repeat(3, minmax(0,1fr))}
+    @media (max-width: 1000px){.app{grid-template-columns:1fr} aside{position:static; height:auto} .grid.cols-2,.grid.cols-3{grid-template-columns:1fr}}
+
+    .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background:var(--chip); border:1px solid var(--outline); padding:.1rem .35rem; border-radius:6px}
+
+    .example{border:1px dashed var(--outline); border-radius:14px; padding:14px; background:linear-gradient(180deg, color-mix(in srgb, var(--brand-2) 12%, var(--card)), var(--card))}
+    .pill{display:inline-block; padding:.25rem .6rem; border-radius:999px; border:1px solid var(--outline); background:var(--chip); color:var(--ink); font-size:.75rem}
+    .code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:.9rem; background:#0a0f1d; color:#e5e7eb; border:1px solid var(--outline); border-radius:10px; padding:12px; overflow:auto}
+    .timeline{position:relative; padding-left:22px}
+    .timeline::before{content:""; position:absolute; left:8px; top:0; bottom:0; width:2px; background:linear-gradient(var(--brand),var(--brand-2))}
+    .t-item{margin:10px 0}
+    .t-item .t-dot{width:12px;height:12px;border-radius:999px;background:var(--brand-2);display:inline-block;position:absolute;left:2px;transform:translateY(4px)}
+    .grid.examples{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width: 1000px){.grid.examples{grid-template-columns:1fr}}
+
+    .footer{opacity:.7; font-size:.9rem; padding:24px; text-align:center}
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside>
+    <header class="appbar">
+      <div>
+        <div class="title">Paie_B1_M6_003</div>
+        <div class="badge">Les modalités déclaratives</div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="themeToggle" title="Basculer thème">🌗 Thème</button>
+      </div>
+    </header>
+    <nav>
+      <div class="searchbar" title="Recherche dans le cours (⌘/Ctrl+K)">
+        <input id="search" placeholder="Rechercher…" aria-label="Rechercher dans le cours" />
+      </div>
+      <div class="toc-header">Sommaire</div>
+      <ul class="toc" id="toc"></ul>
+      <div class="progress" title="Progression de lecture">
+        <div id="progressBar"></div>
+      </div>
+      <div class="callout">
+        <strong>Astuce :</strong> utilisez <span class="kbd">c</span> pour replier/déplier les sections. Vos avances sont mémorisées localement.
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="appbar" style="margin-bottom:16px">
+      <div style="display:flex; align-items:center; gap:10px">
+        <span class="badge">Module B1 • M6</span>
+        <span class="badge">DSN</span>
+        <span class="badge">Organismes collecteurs</span>
+      </div>
+      <div class="controls">
+        <button class="btn brand" id="expandAll">Tout déplier</button>
+        <button class="btn" id="collapseAll">Tout replier</button>
+      </div>
+    </header>
+
+    <!-- ===================== COURS ===================== -->
+    <section class="card" data-title="Introduction" id="intro">
+      <h2>I. Introduction</h2>
+      <div class="meta">
+        <span class="chip">Objectifs</span>
+      </div>
+      <div class="grid cols-2">
+        <div class="callout">
+          <ul>
+            <li>Comprendre le principe des déclarations sociales.</li>
+            <li>Connaître les différents organismes collecteurs.</li>
+            <li>Être capable d'effectuer et de contrôler une DSN.</li>
+            <li>Calculer les montants à régler et expliquer la DSN.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <strong>Historique (repères)</strong>
+          <ul>
+            <li>1945 : création du régime général de Sécurité sociale.</li>
+            <li>1960 : URSSAF rendues obligatoires.</li>
+            <li>2012 : DSN instaurée (loi du 22 mars 2012).</li>
+            <li>2017 : DSN obligatoire (général & agricole en 2017), 2019 : DADS-U supprimée.</li>
+            <li>2022 : DSN obligatoire dans la fonction publique.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-title="Organismes collecteurs">
+      <h2>II. Les organismes collecteurs des cotisations sociales</h2>
+      <p>Après la production des bulletins, les assiettes et taux sont déclarés pour mettre à jour les droits (retraite, IJSS, etc.) et financer les caisses (CAF, Assurance maladie, CNAV…). Ces obligations sont assorties de sanctions en cas de manquement.</p>
+
+      <details class="accordion" open>
+        <summary><h3>B. URSSAF</h3></summary>
+        <p><em>Rôles :</em> collecter cotisations/contributions (maladie, AT/MP, vieillesse, AF, CSG/CRDS, chômage/AGS, FNAL, versement mobilité, etc.), gérer la trésorerie, financer la solidarité, informer, contrôler, fournir des services (CESU, TESE…).</p>
+        <div class="callout">Contributions spécifiques : dialogue social, forfait social, ruptures conventionnelles, retraites chapeaux, stock-options, formation pro & taxe d’apprentissage (recouvrement URSSAF/MSA depuis 2022).</div>
+      </details>
+      <details class="accordion">
+        <summary><h3>C. MSA</h3></summary>
+        <p>Sécurité sociale du régime agricole : recouvrement + versement direct des prestations (IJ, familiales, logement, RSA, prime d’activité).</p>
+      </details>
+      <details class="accordion">
+        <summary><h3>D. France Travail (ex Pôle emploi)</h3></summary>
+        <p>Indemnisation et accompagnement des demandeurs d’emploi. Recouvrement chômage/AGS transféré à URSSAF/MSA depuis 2011.</p>
+      </details>
+      <details class="accordion">
+        <summary><h3>E. AGIRC‑ARRCO</h3></summary>
+        <p>Recouvre la retraite complémentaire (cotisations, CEG, CET, APEC), calcule les droits et verse les pensions.</p>
+      </details>
+      <details class="accordion">
+        <summary><h3>F. Organismes de prévoyance</h3></summary>
+        <p>Contrats collectifs (maladie/invalidité/incapacité/dépendance/décès) et versement d’indemnités complémentaires.</p>
+      </details>
+      <details class="accordion">
+        <summary><h3>G. Mutuelles</h3></summary>
+        <p>Contrats santé (collectifs/individuels) et remboursements de soins.</p>
+      </details>
+      <details class="accordion">
+        <summary><h3>H. OPCO</h3></summary>
+        <p>Financement de l’apprentissage/professionnalisation, appui aux branches, proximité TPME, accompagnement formation.</p>
+      </details>
+      <details class="accordion">
+        <summary><h3>I. SIE / DGFIP</h3></summary>
+        <p>Recouvre la taxe sur les salaires et le prélèvement à la source (PAS) côté paie.</p>
+      </details>
+      <details class="accordion">
+        <summary><h3>J. Action Logement</h3></summary>
+        <p>Construction/financement logement social/intermédiaire et participation à l’effort de construction.</p>
+      </details>
+    </section>
+
+    <section class="card" data-title="Présentation DSN">
+      <h2>III. La Déclaration Sociale Nominative (DSN)</h2>
+      <h3>A. Présentation</h3>
+      <p>La DSN remplace la majorité des déclarations sociales. Transmise mensuellement depuis le logiciel de paie vers les organismes (URSSAF, CPAM, AGIRC‑ARRCO, OPCO, DGFIP, etc.), par dépôt fichier normé ou API (M2M).</p>
+      <div class="grid cols-2">
+        <div class="callout">
+          <strong>Deux types de DSN</strong>
+          <ul>
+            <li><u>Mensuelle</u> : données issues de la paie (état civil, contrat, bulletin, bases/montants).</li>
+            <li><u>Événementielle</u> : arrêts de travail, reprises anticipées, fins de contrat.</li>
+          </ul>
+        </div>
+        <div class="callout">
+          <strong>Avantages</strong>
+          <ul>
+            <li>Réduction et simplification des déclarations au rythme de la paie.</li>
+            <li>Contrôles renforcés, fiabilisation, baisse des erreurs/pénalités.</li>
+            <li>Pour les salariés : droits sécurisés et portabilité.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>B. Paramétrage DSN</h3>
+      <p>Indispensable : la paie s’effectue <em>dans</em> un logiciel compatible DSN. Paramétrages à soigner : société/établissement, organismes, versements, salariés/contrats.</p>
+      <details class="accordion">
+        <summary><strong>1) Paramétrage société</strong></summary>
+        <ul>
+          <li><b>Bloc émetteur</b> <span class="kbd">S10.G00.01</span> : identifie l’émetteur (ex. cabinet EC).</li>
+          <li><b>Bloc contact</b> <span class="kbd">S10.G00.02</span> : personne émettrice (gestionnaire).</li>
+          <li><b>Bloc déclaration</b> <span class="kbd">S20.G00.05</span> : nature (mensuelle/signalement), période, fraction.</li>
+          <li><b>Bloc entreprise</b> <span class="kbd">S21.G00.06</span> : identification entreprise (SIREN…).</li>
+          <li><b>Blocs établissement</b> <span class="kbd">S21.G00.11</span> : SIRET/NIC par établissement (1 DSN par établissement).</li>
+        </ul>
+      </details>
+      <details class="accordion">
+        <summary><strong>2) Paramétrage organismes</strong></summary>
+        <p>Renseigner précisément les fiches de paramétrage (prévoyance/santé…).</p>
+        <ul>
+          <li><b>Bloc prévoyance</b> <span class="kbd">S21.G00.15</span> : organisme & contrat, autant de blocs que de contrats.</li>
+        </ul>
+      </details>
+      <details class="accordion">
+        <summary><strong>3) Paramétrage versement</strong></summary>
+        <p><span class="kbd">S21.G00.20</span> : un bloc par organisme, montants issus du calcul de paie. Vérifier concordance avec livre de paie/état des cotisations.</p>
+      </details>
+      <details class="accordion">
+        <summary><strong>4) Paramétrage salarié</strong></summary>
+        <ul>
+          <li><b>Bloc salarié</b> <span class="kbd">S21.G00.30</span> : état civil, NIR. Si NIR provisoire/inconnu → <b>NTT</b> technique (pas d’ouverture de droits tant que non régularisé).</li>
+          <li><b>Bloc contrat</b> <span class="kbd">S21.G00.40</span> : données du contrat de travail.</li>
+        </ul>
+      </details>
+
+      <h3>C. Données issues du bulletin</h3>
+      <p>Déclarations codifiées (structures DSN), avec valeur (heures, bases, montants) et dates de rattachement. Contrôles croisés bases (<span class="kbd">S21.G00.78</span> etc.) vs montants de cotisations (<span class="kbd">S21.G00.81</span>).</p>
+      <details class="accordion">
+        <summary><strong>Spécificité URSSAF : bloc <span class="kbd">S21.G00.23</span> (CTP)</strong></summary>
+        <ul>
+          <li>Code CTP, code d’assiette (920 = autres bases, 921 = brut plafonné), taux (AT/VM), assiette, réductions (RG/HS/HC).</li>
+        </ul>
+      </details>
+
+      <h3>D. DSN de signalement</h3>
+      <ul>
+        <li><b>Arrêt de travail</b> : envoyer sous 5 jours après réception de l’arrêt.</li>
+        <li><b>Fin de contrat</b> : transmettre avec la DSN mensuelle (sauf retraite) pour l’attestation France Travail.</li>
+      </ul>
+
+      <h3>E. Contrôle de la DSN</h3>
+      <ul>
+        <li><b>DSN‑val</b> : contrôle local de conformité.</li>
+        <li><b>DSN‑FPOC</b> : contrôles prévoyance/mutuelle/retraite suppl.</li>
+        <li>Outils intégrés éditeurs : alertes, validations.</li>
+      </ul>
+
+      <h3>F. Déclaration & versement</h3>
+      <p>DSN mensuelle à déposer et valider : <b>avant le 5</b> (≥50 salariés, salaires versés sur le mois) ou <b>avant le 15</b> (<50 salariés). En cas de décalage de paie : <b>échéance au 15</b> quel que soit l’effectif. DSN rectificatives (« annule et remplace ») : veille de l’échéance (4/14).</p>
+      <div class="callout"><b>Télépaiement</b> : paramétrer SEPA dans le logiciel et valider les mandats par organisme (URSSAF, AGIRC‑ARRCO, prévoyance, mutuelle, DGFIP), sinon risques de majorations.
+      </div>
+
+      <h3>G. Suivi & régularisations</h3>
+      <p>Régulariser le mois suivant via blocs dédiés. Consulter systématiquement les <b>CRM</b> (compte‑rendus métier) sur net‑entreprises : anomalies, consignes, taux PAS, effectifs.</p>
+
+      <h3>H. Retours de données</h3>
+      <ul>
+        <li><b>Effectifs URSSAF</b> (février–avril : effectif moyen, CSA/CFIP, BOETH/ECAP/OETH).</li>
+        <li><b>Taux PAS</b> DGFIP en retour de DSN mensuelle (pour le mois N+1).</li>
+      </ul>
+
+      <h3>I. Vue schématique (simplifiée)</h3>
+      <details class="accordion">
+        <summary>Afficher la vue schématique (texte)</summary>
+        <p>Logiciel de paie ⇄ DSN (flux unique normé) ⇄ Organismes (URSSAF/MSA, AGIRC‑ARRCO, DGFIP, OPCO, CPAM…) ⇄ Retours (CRM, taux PAS, effectifs…)</p>
+      </details>
+
+      <h3>J. Récapitulatif des déclarations</h3>
+      <p>Déclarations via DSN (logiciel) et hors DSN (intégration manuelle) selon cas : taxe sur les salaires, PAS, etc.</p>
+    </section>
+
+    <!-- ======= EXEMPLES PRATIQUES ======= -->
+    <section class="card" data-title="Exemples pratiques & ateliers" id="exemples">
+      <h2>IV. Exemples pratiques & ateliers</h2>
+      <div class="grid examples gap-4">
+        <div class="example">
+          <h3><span class="pill">Exemple</span> Paramétrage société — blocs clés</h3>
+          <pre class="code">S10.G00.01 Emetteur = CABINET DEMO (SIREN 123 456 789)
+S10.G00.02 Contact = MARTINE Mathilde — 01 02 03 04 05 — paie@entreprise.fr
+S20.G00.05 Déclaration = Mensuelle — Période: 2025-09 — Fraction: 01
+S21.G00.06 Entreprise = DEMO SA — SIREN 123456789 — Code APE 6201Z
+S21.G00.11 Etablissement = SIRET 12345678900012 — NIC 0012</pre>
+          <p class="ink">Astuce : gardez un <em>fichier de référence</em> pour copier-coller ces blocs entre environnements.</p>
+        </div>
+        <div class="example">
+          <h3><span class="pill">Exemple</span> URSSAF — bloc CTP <span class="kbd">S21.G00.23</span></h3>
+          <pre class="code">CTP 100 : Maladie — Assiette 920 — Taux 13,00 % — Montant : 1 560,00 €
+CTP 332 : AT/MP — Assiette 920 — Taux 1,20 % — Montant : 144,00 €
+CTP 236 : Versement Mobilité — Assiette 920 — Taux 2,95 % — Montant : 354,00 €
+Réductions : RG = 210,00 € — Heures supp = 0,00 € — HC = 0,00 €</pre>
+          <p class="ink">Pensez cohérence : somme des assiettes vs bases DSN <span class="kbd">S21.G00.78</span>.</p>
+        </div>
+        <div class="example">
+          <h3><span class="pill">Tutoriel</span> Dépôt DSN sur net‑entreprises</h3>
+          <ol>
+            <li>Exporter le fichier DSN (.xml) depuis le logiciel de paie.</li>
+            <li>Se connecter ➜ menu <em>Déclarations</em> ➜ <em>DSN</em> ➜ <em>Déposer</em>.</li>
+            <li>Déposer le fichier ➜ vérifier les contrôles de forme ➜ valider.</li>
+            <li>Consulter les <b>CRM</b> et corriger si nécessaire.</li>
+          </ol>
+        </div>
+        <div class="example">
+          <h3><span class="pill">Cas pratique</span> Signalement d'arrêt de travail</h3>
+          <p>Salarié <em>DOE John</em> (NIR inconnu ➜ <span class="kbd">NTT</span>) — arrêt reçu le 08/09/N pour maladie.</p>
+          <ul>
+            <li>Envoyer DSN événementielle « arrêt » sous 5 jours (au plus tard le 13/09/N).</li>
+            <li>Renseigner dates d'arrêt, motif, maintien employeur (si applicable).</li>
+            <li>Régulariser le NIR dans le bloc <span class="kbd">S21.G00.30</span> au plus vite.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="background:transparent; border:0; padding:0">
+        <h3>Calendrier visuel DSN (mémo)</h3>
+        <div class="timeline">
+          <div class="t-item"><span class="t-dot"></span> <b>J</b> : Versement des salaires</div>
+          <div class="t-item"><span class="t-dot"></span> <b>J+5</b> : Échéance DSN (≥50 salariés, salaires sur le mois)</div>
+          <div class="t-item"><span class="t-dot"></span> <b>J+15</b> : Échéance DSN (&lt;50 salariés ou décalage de paie)</div>
+          <div class="t-item"><span class="t-dot"></span> <b>J+1</b> : Retour taux PAS pour N+1, CRM à consulter</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h3><span class="pill">Checklist</span> Avant d'envoyer</h3>
+        <ul>
+          <li>Identités salariés vérifiées (NIR, état civil) — pas de NTT restant.</li>
+          <li>Correspondance bases <span class="kbd">S21.G00.78</span> ↔ montants <span class="kbd">S21.G00.81</span>.</li>
+          <li>Mandats SEPA actifs (URSSAF, AGIRC‑ARRCO, prévoyance, mutuelle, DGFIP).</li>
+          <li>Lecture des CRM & correction des anomalies bloquantes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" data-title="Bonnes pratiques">>
+      <h2>V. Bonnes pratiques & points de vigilance</h2>
+      <ul>
+        <li>Vérifier la cohérence <em>nominative</em> (salarié) ↔ états de charges.</li>
+        <li>Contrôler spécifiquement toute nouvelle rubrique de paie.</li>
+        <li>Lire et traiter les CRM ; intégrer les taux PAS et les effectifs transmis.</li>
+        <li>Suivre les réductions/exonérations (contrôles fréquents URSSAF/MSA).</li>
+        <li>Veiller aux télépaiements (mandats SEPA) et aux échéances.</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <p>Application pédagogique locale — vos progrès sont enregistrés dans votre navigateur (aucune donnée envoyée).</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  const $ = s=>document.querySelector(s); const $$ = s=>Array.from(document.querySelectorAll(s));
+  const store = {
+    get:(k,def)=>{try{const v=localStorage.getItem(k); return v?JSON.parse(v):def}catch{ return def}},
+    set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))
+  };
+
+  // THEME
+  const THEME_KEY = 'paie_m6_theme';
+  const root = document.documentElement;
+  const savedTheme = store.get(THEME_KEY,'dark');
+  if(savedTheme==='light') root.setAttribute('data-theme','light');
+  $('#themeToggle').addEventListener('click',()=>{
+    const isLight = root.getAttribute('data-theme')==='light';
+    root.setAttribute('data-theme', isLight?'' : 'light');
+    store.set(THEME_KEY, isLight? 'dark':'light');
+  });
+
+  // TOC
+  const toc = $('#toc');
+  const sections = $$('main section.card');
+  sections.forEach((sec,i)=>{
+    const title = sec.dataset.title || sec.querySelector('h2')?.textContent?.trim() || `Section ${i+1}`;
+    const id = sec.id || `s${i}`; sec.id = id;
+    const li = document.createElement('li');
+    li.innerHTML = `<a href="#${id}"><span>•</span> <span>${title}</span> <small></small></a>`;
+    toc.appendChild(li);
+  });
+
+  // Active TOC + Progress
+  const progressEl = $('#progressBar');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id = e.target.id; $$('#toc a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id));
+      }
+    })
+  },{rootMargin:'-40% 0px -55% 0px'});
+  sections.forEach(s=>obs.observe(s));
+  document.addEventListener('scroll',()=>{
+    const sh = document.documentElement.scrollHeight - window.innerHeight;
+    const p = Math.max(0, Math.min(1, window.scrollY / (sh||1)));
+    progressEl.style.width = (p*100).toFixed(0)+'%';
+  }, {passive:true});
+
+  // Expand/Collapse + keyboard
+  const expandAll = ()=>$$('details.accordion').forEach(d=>d.open=true);
+  const collapseAll = ()=>$$('details.accordion').forEach(d=>d.open=false);
+  $('#expandAll').addEventListener('click', expandAll);
+  $('#collapseAll').addEventListener('click', collapseAll);
+  document.addEventListener('keydown', (e)=>{
+    if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); $('#search').focus(); }
+    if(e.key.toLowerCase()==='c'){ const anyClosed = $$('.accordion').some(d=>!d.open); anyClosed?expandAll():collapseAll(); }
+  });
+
+  // Search filter
+  const index = sections.map(s=>({id:s.id, text:s.innerText.toLowerCase()}));
+  $('#search').addEventListener('input', (e)=>{
+    const q = e.target.value.trim().toLowerCase();
+    if(!q){ sections.forEach(s=>s.style.outline=''); return; }
+    sections.forEach(s=>{
+      const hit = index.find(i=>i.id===s.id).text.includes(q);
+      s.style.outline = hit? '2px solid var(--brand)' : '1px solid var(--outline)';
+    })
+  });
+
+  // (aucun quiz) — JS de confort déjà chargé ci‑dessus
+})();
+</script>
+</body>
+</html>
